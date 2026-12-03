@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>喵拉拉觉得有趣的书籍15选 2021</title>
+<title>喵拉拉读了觉得有意思的书，15 选，2021</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <header>
   <a class="back" href="../index.html">返回目录</a>
   <p class="date">2021-12-28 23:26</p>
-  <h1>喵拉拉觉得有趣的书籍15选 2021</h1>
+  <h1>喵拉拉读了觉得有意思的书，15 选，2021</h1>
   <p class="ja-title">にゃるらが読んで面白いと思った本15選 2021</p>
 </header>
 <main>
-  <article class="body">今年ものんびり本を読んできたので、面白かった本を15冊選びました。去年は10冊でしたが、厳選しきれなかったので5冊多めにしちゃった。別に今年発売した本だけではないです。そこは適当です。面白ければ何でもいいよね。
+  <article class="body"></article>
+  <p class="copy-end"><button type="button" data-copy>复制整篇文章</button></p>
+  <div class="ja-source" hidden>今年ものんびり本を読んできたので、面白かった本を15冊選びました。去年は10冊でしたが、厳選しきれなかったので5冊多めにしちゃった。別に今年発売した本だけではないです。そこは適当です。面白ければ何でもいいよね。
 
 ↑去年はこっち。
 
@@ -144,13 +146,13 @@
 
 購読者向けに、僕が読んで面白かった本を毎月5冊選んでいます。もっとオススメを掘りたい方は、よければ購読してみてください。
 
-もう一度、去年のオススメたちを貼っておきますね。</article>
+もう一度、去年のオススメたちを貼っておきますね。</div>
   <textarea id="manual" readonly></textarea>
 </main>
-<div class="bar"><button id="copy" type="button">复制标题和全文</button></div>
 <div class="toast" id="toast"></div>
+<script id="zh-copy" type="application/json">"喵拉拉读了觉得有意思的书，15 选，2021"</script>
 <script>
-const text = document.querySelector(".ja-title").textContent.trim() + "\n\n" + document.querySelector("article.body").textContent.trim();
+const text = JSON.parse(document.getElementById("zh-copy").textContent);
 const toast = document.getElementById("toast");
 const box = document.getElementById("manual");
 function selectPack() {
@@ -170,12 +172,12 @@ async function copyText() {
   }
   if (!ok) selectPack();
   else box.style.display = "none";
-  toast.textContent = ok ? "已复制标题和全文" : "没有自动复制。下面的文字已选中，请长按后复制";
+  toast.textContent = ok ? "已复制整篇文章" : "没有自动复制。下面的文字已选中，请长按后复制";
   toast.style.display = "block";
   clearTimeout(copyText._t);
   copyText._t = setTimeout(() => { toast.style.display = "none"; }, 2500);
 }
-document.getElementById("copy").addEventListener("click", copyText);
+document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", copyText));
 </script>
 </body>
 </html>
