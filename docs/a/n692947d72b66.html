@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一口随笔：大丁丁与御宅女孩</title>
+<title>一口随笔：大丁丁与宅女</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <header>
   <a class="back" href="../index.html">返回目录</a>
   <p class="date">2022-01-05 01:21</p>
-  <h1>一口随笔：大丁丁与御宅女孩</h1>
+  <h1>一口随笔：大丁丁与宅女</h1>
   <p class="ja-title">一口エッセイ:デカチンとオタク女</p>
 </header>
 <main>
-  <article class="body">とても可愛らしい絵柄の女性絵師（Twitterでもイラストのイメージ通りなツイートをしている）が、現実では「チンポが大きい絵師を紹介して」と話している場面に遭遇し、そのギャップがエロ漫画そのもの過ぎて凄いなという思いました。かわいく純情ぶっている女絵師が裏ではデカチン大好きビッチ。王道でしょうね。
+  <article class="body"></article>
+  <p class="copy-end"><button type="button" data-copy>复制整篇文章</button></p>
+  <div class="ja-source" hidden>とても可愛らしい絵柄の女性絵師（Twitterでもイラストのイメージ通りなツイートをしている）が、現実では「チンポが大きい絵師を紹介して」と話している場面に遭遇し、そのギャップがエロ漫画そのもの過ぎて凄いなという思いました。かわいく純情ぶっている女絵師が裏ではデカチン大好きビッチ。王道でしょうね。
  ということがあったと話したら、別のエロ女絵師から鋭く指摘をされました。「デカチンが好きな女はむしろビッチやギャルでなくて、ちゃんとオタク女だから」と。へぇ〜と感心していると、めちゃくちゃ長文で解説してくれたので、その熱意が面白くて興味が出てきたので理屈を紹介します。
 
 （图片：画像）
@@ -26,17 +28,17 @@
 
 毎日のエッセイをまとめた同人誌をboothにて販売中です。つねにこんなこと話しているわけじゃないよ！
 
-思ったより重いと評判の商業エッセイ集も先月でました！ この本を読んでモテろ！！</article>
+思ったより重いと評判の商業エッセイ集も先月でました！ この本を読んでモテろ！！</div>
   <textarea id="manual" readonly></textarea>
   <nav class="pager" aria-label="相邻文章">
-<a class="prev" href="n64a829da5064.html" title="精选一口随笔：米青 神 禾斗 ιこ 彳〒 ιナ"><span class="dir">上一篇</span><span class="name">精选一口随笔：米青 神 禾斗 ιこ 彳〒 ιナ</span></a>
-<a class="next" href="nb2398f34f695.html" title="一口随笔：虽然是美少女化的叔叔，但被真心喜欢很困扰"><span class="dir">下一篇</span><span class="name">一口随笔：虽然是美少女化的叔叔，但被真心喜欢很困扰</span></a>
+<a class="prev" href="n64a829da5064.html" title="精选一口随笔：米青 ネ申 禾斗 ιこ 彳〒 ιナ"><span class="dir">上一篇</span><span class="name">精选一口随笔：米青 ネ申 禾斗 ιこ 彳〒 ιナ</span></a>
+<a class="next" href="nb2398f34f695.html" title="一口随笔：虽然是美少女化了的叔叔，却为被真心喜欢而困扰"><span class="dir">下一篇</span><span class="name">一口随笔：虽然是美少女化了的叔叔，却为被真心喜欢而困扰</span></a>
 </nav>
 </main>
-<div class="bar"><button id="copy" type="button">复制标题和全文</button></div>
 <div class="toast" id="toast"></div>
+<script id="zh-copy" type="application/json">"一口随笔：大丁丁与宅女"</script>
 <script>
-const text = document.querySelector(".ja-title").textContent.trim() + "\n\n" + document.querySelector("article.body").textContent.trim();
+const text = JSON.parse(document.getElementById("zh-copy").textContent);
 const toast = document.getElementById("toast");
 const box = document.getElementById("manual");
 function selectPack() {
@@ -56,12 +58,12 @@ async function copyText() {
   }
   if (!ok) selectPack();
   else box.style.display = "none";
-  toast.textContent = ok ? "已复制标题和全文" : "没有自动复制。下面的文字已选中，请长按后复制";
+  toast.textContent = ok ? "已复制整篇文章" : "没有自动复制。下面的文字已选中，请长按后复制";
   toast.style.display = "block";
   clearTimeout(copyText._t);
   copyText._t = setTimeout(() => { toast.style.display = "none"; }, 2500);
 }
-document.getElementById("copy").addEventListener("click", copyText);
+document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", copyText));
 </script>
 </body>
 </html>
