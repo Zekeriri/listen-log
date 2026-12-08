@@ -7,10 +7,11 @@
 // 依赖 tools\server.ps1 在 localhost:8791 提供 /data 与 /save。
 // MONTH 用于决定从哪个文件读数据、写到哪个文件。
 (() => {
-  const MONTH = '2022-01';            // ← 每次改这里
+  // 可在注入前用 window.__TR_MONTH__ / window.__TR_PORT__ 覆盖，方便临时换批次或换端口
+  const MONTH = window.__TR_MONTH__ || '2022-01';
   const KEY = 'tr_results_' + MONTH;  // localStorage 断点
   const LIMIT = 3000;                 // 单次请求的字符上限
-  const PORT = 8791;
+  const PORT = window.__TR_PORT__ || 8791;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const taEl = () => document.querySelector('textarea');
