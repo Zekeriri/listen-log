@@ -1,0 +1,6 @@
+# 翻译中间产物（extract 导出的清单、翻译结果）
+.translate/
+
+# 系统垃圾
+Thumbs.db
+Desktop.ini
